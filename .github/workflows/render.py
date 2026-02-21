@@ -25,7 +25,15 @@ def wikimedia_thumb_url(query: str):
         "iiprop": "url",
         "iiurlwidth": 1080
     }
-    data = requests.get(api, params=params, timeout=60).json()
+    r = requests.get(api, params=params, timeout=60)
+
+if r.status_code != 200:
+    return None
+
+try:
+    data = r.json()
+except:
+    return None
     pages = (data.get("query") or {}).get("pages") or {}
     for _, p in pages.items():
         ii = (p.get("imageinfo") or [])
